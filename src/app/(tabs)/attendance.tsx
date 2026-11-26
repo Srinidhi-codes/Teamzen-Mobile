@@ -1047,47 +1047,55 @@ export default function AttendanceScreen() {
           {/* Distance Metrics Grid */}
           <View style={styles.distGrid}>
             <View style={styles.distTile}>
-              <Ionicons name="log-in-outline" size={16} color={accentColors.primary} />
-              <Text style={styles.distTileLabel}>Check-in distance</Text>
-              <Text
-                style={[
-                  styles.distTileValue,
-                  {
-                    color:
-                      todayRecord?.loginDistance != null &&
-                      todayRecord.loginDistance <= (office?.geoRadiusMeters || 200)
-                        ? '#10b981'
-                        : todayRecord?.loginDistance != null
-                        ? '#ef4444'
-                        : colors.text,
-                  },
-                ]}
-              >
-                {loginDistKm}
-                <Text style={styles.distUnit}> km</Text>
-              </Text>
+              <View style={styles.distIconWrap}>
+                <Ionicons name="log-in-outline" size={20} color={accentColors.primary} />
+              </View>
+              <View style={styles.distTextCol}>
+                <Text style={styles.distTileLabel}>Check-in distance</Text>
+                <Text
+                  style={[
+                    styles.distTileValue,
+                    {
+                      color:
+                        todayRecord?.loginDistance != null &&
+                        todayRecord.loginDistance <= (office?.geoRadiusMeters || 200)
+                          ? '#10b981'
+                          : todayRecord?.loginDistance != null
+                          ? '#ef4444'
+                          : colors.text,
+                    },
+                  ]}
+                >
+                  {loginDistKm}
+                  <Text style={styles.distUnit}> km</Text>
+                </Text>
+              </View>
             </View>
 
             <View style={styles.distTile}>
-              <Ionicons name="log-out-outline" size={16} color={accentColors.primary} />
-              <Text style={styles.distTileLabel}>Check-out distance</Text>
-              <Text
-                style={[
-                  styles.distTileValue,
-                  {
-                    color:
-                      todayRecord?.logoutDistance != null &&
-                      todayRecord.logoutDistance <= (office?.geoRadiusMeters || 200)
-                        ? '#10b981'
-                        : todayRecord?.logoutDistance != null
-                        ? '#ef4444'
-                        : colors.text,
-                  },
-                ]}
-              >
-                {logoutDistKm}
-                <Text style={styles.distUnit}> km</Text>
-              </Text>
+              <View style={styles.distIconWrap}>
+                <Ionicons name="log-out-outline" size={20} color={accentColors.primary} />
+              </View>
+              <View style={styles.distTextCol}>
+                <Text style={styles.distTileLabel}>Check-out distance</Text>
+                <Text
+                  style={[
+                    styles.distTileValue,
+                    {
+                      color:
+                        todayRecord?.logoutDistance != null &&
+                        todayRecord.logoutDistance <= (office?.geoRadiusMeters || 200)
+                          ? '#10b981'
+                          : todayRecord?.logoutDistance != null
+                          ? '#ef4444'
+                          : colors.text,
+                    },
+                  ]}
+                >
+                  {logoutDistKm}
+                  <Text style={styles.distUnit}> km</Text>
+                </Text>
+              </View>
             </View>
           </View>
 
@@ -1667,16 +1675,30 @@ const getStyles = (colors: any, accentColors: any, isDark: boolean) =>
     distTile: {
       flex: 1,
       backgroundColor: isDark ? '#1e293b40' : '#f8fafc',
-      padding: 12,
+      padding: 10,
       borderRadius: 14,
       borderWidth: 1,
       borderColor: colors.borderLight,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 10,
+    },
+    distIconWrap: {
+      width: 36,
+      height: 36,
+      borderRadius: 10,
+      backgroundColor: accentColors.primary + '15',
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    distTextCol: {
+      flex: 1,
+      flexDirection: 'column',
     },
     distTileLabel: {
       fontSize: 10,
       fontWeight: '600',
       color: colors.textSecondary,
-      marginTop: 6,
       marginBottom: 2,
     },
     distTileValue: {
